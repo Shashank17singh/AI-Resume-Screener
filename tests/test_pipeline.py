@@ -1,8 +1,9 @@
 from pathlib import Path
 from types import SimpleNamespace
 
-import pipeline
 import pytest
+
+import pipeline
 from file_readers import UnsupportedFileTypeError, read_resume
 from models import JobDescription, Resume
 

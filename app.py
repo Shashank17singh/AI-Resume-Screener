@@ -7,6 +7,7 @@ import tempfile
 from pathlib import Path
 
 import streamlit as st
+
 from llm_client import LLMError
 from parsing import parse_job_description
 from pipeline import safe_filename, screen_folder
@@ -176,7 +177,9 @@ with st.sidebar:
         help="Avoids re-extracting unchanged resumes on subsequent reruns.",
     )
     st.write("")
-    run_button = st.button("Screen Candidates", type="primary", use_container_width=True)
+    run_button = st.button(
+        "Screen Candidates", type="primary", use_container_width=True
+    )
 
 if run_button:
     if not job_text.strip():
@@ -240,7 +243,10 @@ if run_button:
                 with col_a:
                     st.markdown("**Matching Skills:**")
                     if m.matching_skills:
-                        chips = "".join(f'<span class="skill-chip-match">{s}</span>' for s in m.matching_skills)
+                        chips = "".join(
+                            f'<span class="skill-chip-match">{s}</span>'
+                            for s in m.matching_skills
+                        )
                         st.markdown(chips, unsafe_allow_html=True)
                     else:
                         st.caption("No direct skill matches identified")
@@ -248,7 +254,10 @@ if run_button:
                 with col_b:
                     st.markdown("**Skill Gaps / Missing:**")
                     if m.missing_skills:
-                        chips = "".join(f'<span class="skill-chip-missing">{s}</span>' for s in m.missing_skills)
+                        chips = "".join(
+                            f'<span class="skill-chip-missing">{s}</span>'
+                            for s in m.missing_skills
+                        )
                         st.markdown(chips, unsafe_allow_html=True)
                     else:
                         st.caption("No significant skill gaps identified")
