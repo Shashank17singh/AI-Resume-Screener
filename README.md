@@ -7,11 +7,17 @@ An LLM-powered pipeline that parses resumes and job descriptions into structured
 
 ---
 
+## Verified scope and validation
+
+- **Functional / data scope:** The [file readers](file_readers.py) support **2 Resume document formats** (PDF and DOCX), with validated parsing and ranking in [pipeline.py](pipeline.py).
+- **Automated validation:** 11 pytest tests passed ([GitHub Actions run, 2026-12-18](https://github.com/Shashank17singh/AI-Resume-Screener/actions/runs/50376071611), commit `1fd8c63`). No measured statement or branch coverage percentage was verified.
+- **Measurement limits:** Inputs are user-provided; no labelled candidate-ranking corpus or verified accuracy, fairness or inference latency benchmark is committed. Ranking is assistive, not an automated hiring decision.
+
 ## Overview
 
 AI Resume Screener automates initial technical candidate screening by converting unstructured job descriptions and diverse candidate resumes (PDF/DOCX) into typed, validated data schemas. It evaluates candidate qualifications against role requirements, measures hard and soft skill alignment, quantifies years of relevant experience, and highlights skill gaps through an interactive Streamlit dashboard.
 
-The engine processes resumes in concurrent batches with cryptographic hashing cache layer and resilient exponential backoff calls to Groq's high-speed inference endpoints.
+The engine processes resumes in concurrent batches with cryptographic hashing cache layer and resilient exponential backoff calls to Groq's inference endpoints.
 
 ---
 
@@ -75,7 +81,7 @@ Job Description (text)              Resumes (PDF / DOCX)
 | **Structured JD Parsing** | Extracts role title, required/preferred skills, minimum experience, education, and key responsibilities |
 | **Multi-Resume Batching** | Concurrently screens candidate batches in PDF and DOCX formats |
 | **Schema-Driven Extraction** | Resumes are parsed into typed Pydantic models regardless of formatting or section conventions |
-| **Groq-Powered LLM** | Sub-second structured JSON extraction via Groq inference |
+| **Groq-Powered LLM** | Structured JSON extraction via Groq inference |
 | **Resilient Retry with Backoff** | API requests automatically retry with exponential backoff on rate limits |
 | **Content-Addressable Caching** | Resumes are cached by file hash to eliminate duplicate extraction on subsequent job runs |
 | **Per-File Error Isolation** | Corrupted or image-only documents are flagged and skipped without failing the batch |
