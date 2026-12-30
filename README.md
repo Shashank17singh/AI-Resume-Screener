@@ -1,6 +1,19 @@
-# AI Resume Screener
+<div align="center">
 
-An LLM-powered pipeline that parses resumes and job descriptions into structured data, then ranks candidates by fit.
+# AI Resume Screener - Structured LLM Candidate Ranking
+
+**An LLM-powered pipeline that parses PDF and DOCX resumes and job descriptions into structured Pydantic schemas, then ranks candidates by fit**
+
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Groq](https://img.shields.io/badge/Groq-LLM%20Inference-F55036?style=for-the-badge&logoColor=white)
+![Pydantic](https://img.shields.io/badge/Pydantic-Schema%20Validation-E92063?style=for-the-badge&logo=pydantic&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+
+</div>
+
+---
+
+![AI Resume Screener System Architecture](AI-Resume-Screener.jpg)
 
 > **Live Deployments:**
 > * **Interactive Streamlit App:** [screen-resumes-ai.streamlit.app](https://screen-resumes-ai.streamlit.app/)

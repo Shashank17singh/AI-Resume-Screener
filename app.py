@@ -228,7 +228,7 @@ if run_button:
             with st.container(border=True):
                 cols = st.columns([3, 1])
                 candidate_title = m.candidate_name or result.file_name
-                cols[0].markdown(f"### #{rank} — {candidate_title}")
+                cols[0].markdown(f"### #{rank} - {candidate_title}")
                 cols[1].metric("Match Score", f"{m.score:.0f}%")
 
                 if m.experience_requirement_met is not None:
