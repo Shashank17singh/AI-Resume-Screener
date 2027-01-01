@@ -16,6 +16,11 @@ st.set_page_config(page_title="AI Resume Screener & ATS Shortlist", layout="wide
 
 CUSTOM_CSS = """
 <style>
+[data-testid="stMainBlockContainer"] { padding-top: 3.75rem; padding-bottom: 1rem; }
+[data-testid="stMainBlockContainer"] h1 { padding-top: 0.5rem; }
+[data-testid="stSidebarHeader"] { position: absolute; right: 0; z-index: 1; }
+[data-testid="stSidebarUserContent"] { padding-bottom: 1rem; }
+[data-testid="stSidebarUserContent"] :is(h1, h2, h3) { padding-right: 2.5rem; }
 /* Hallmark & UI/UX Pro Max Design System · Enterprise Talent ATS
  * Theme: Modern Dark Slate (#0d1117) with Emerald Accent (#10b981)
  */
